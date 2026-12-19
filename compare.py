@@ -22,9 +22,9 @@ def bench():
             if f:
                 gauges[p.name+' GPU W']=(f,1e6)
                 break
-    if not gauges:print('Nu am găsit senzorii AMD.')
-    for label in ('Silk 1.1 activ, minimizează toate ferestrele','Silk 1.2 activ, minimizează toate ferestrele','Silk 1.2 în pauză, păstrează terminalul activ','Imagine statică, minimizează toate ferestrele'):
-        input(label+' — apasă Enter și pregătește desktopul în 10 secunde. ')
+    if not gauges:print('AMD sensors unavailable.')
+    for label in ('Active - minimize all windows','Paused - keep this terminal focused','Static wallpaper - minimize all windows'):
+        input(label+' — press Enter, then arrange your desktop within 10 seconds. ')
         time.sleep(10)
         values={k:[] for k in gauges}
         start=cpu()
@@ -38,9 +38,9 @@ def bench():
         elapsed=time.monotonic()-t
         print(label)
         for k,v in start.items():
-            if k in end:print(k[0],'CPU % (un nucleu)',round(100*(end[k]-v)/elapsed/os.sysconf('SC_CLK_TCK'),2))
-            else:print(k[0],'repornit, repetă testul')
+            if k in end:print(k[0],'CPU % (one logical CPU)',round(100*(end[k]-v)/elapsed/os.sysconf('SC_CLK_TCK'),2))
+            else:print(k[0],'restarted, repeat the test')
         for k,v in values.items():
-            print(k,round(statistics.mean(v),2) if v else 'indisponibil')
-        print('Măsurare terminată.',flush=True)
+            print(k,round(statistics.mean(v),2) if v else 'unavailable')
+        print('Measurement complete.',flush=True)
 if __name__=='__main__':bench()

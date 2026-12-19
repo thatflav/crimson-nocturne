@@ -3,6 +3,6 @@ set -eu
 cd "$(dirname "$0")"
 dest="${XDG_DATA_HOME:-$HOME/.local/share}/plasma/wallpapers"
 mkdir -p "$dest"
-if [ -e "$dest/local.crimson.silk12" ]; then echo "Crimson Nocturne Silk 1.2 este deja instalat."; exit 1; fi
-cp -R local.crimson.silk12 "$dest/"
-echo "Instalat. Alege Crimson Nocturne Silk 1.2 în configurarea desktopului."
+if [ -e "$dest/io.github.thatflav.crimsonnocturne" ]; then echo "Crimson Nocturne is already installed."; exit 1; fi
+cp -R io.github.thatflav.crimsonnocturne "$dest/"
+echo "Installed. Select Crimson Nocturne in Desktop Settings."
